@@ -6,6 +6,19 @@
   <meta name="theme-color" content="#F6EBD2">
   <meta name="description" content="Andreas Wiks lilla hörn av internet. Nyfikenhet, digitala idéer och annat som blir till.">
   <title>Andreas Wik — awik.io</title>
+  <link rel="canonical" href="https://awik.io/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="sv_SE">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://awik.io/">
+  <meta property="og:title" content="Andreas Wik — awik.io">
+  <meta property="og:description" content="Från idé till verklighet. En illustrerad hemsida om digitala idéer och kreativa projekt.">
+  <meta property="og:image" content="https://awik.io/assets/social-preview.jpg">
+  <meta property="og:image:alt" content="Andreas Wik och hans illustrerade arbetsmiljö">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-JKSW2SPXLS"></script>
   <script>
@@ -20,18 +33,28 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bangers&family=DM+Sans:wght@400;500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="preload" as="image" href="assets/characters/eyes-half.png">
+  <link rel="preload" as="image" href="assets/characters/eyes-closed.png">
   <script src="script.js" defer></script>
+  <script src="bird.js" defer></script>
+  <script src="candy.js" type="module"></script>
+  <script src="workspace-floor.js" type="module"></script>
+  <script src="lamp.js" defer></script>
+  <script src="andreas-face.js" defer></script>
+  <script src="paper-decoration.js" defer></script>
+  <script src="telephone.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">Till innehållet</a>
+  <div class="paper-decorations" aria-hidden="true"></div>
   <div class="page-shell">
     <header class="site-header">
       <a class="wordmark" href="./" aria-label="awik.io — startsida">awik<span>.</span>io<span class="logo-star" aria-hidden="true">✳</span></a>
       <nav class="navigation" aria-label="Huvudnavigation" data-label="navigation">
         <a class="nav-home" href="./" aria-current="page" data-i18n="home">Hem</a>
-        <span class="future-nav"><span data-i18n="projects">Projekt</span><span class="soon" data-i18n="soon">snart!</span></span>
-        <span class="future-nav" data-i18n="about">Om mig</span>
-        <span class="future-nav" data-i18n="contact">Kontakt</span>
+        <a class="nav-projects" href="#projects" data-i18n="projects">Projekt</a>
+        <a class="nav-about" href="#about" data-i18n="about">Om mig</a>
+        <a class="nav-contact" href="#contact" data-i18n="contact">Kontakt</a>
       </nav>
       <div class="languages" role="group" aria-label="Välj språk" data-label="language">
         <button type="button" data-language="sv" aria-pressed="true" lang="sv">SV</button>
@@ -42,30 +65,205 @@
     <main id="main">
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <div class="edition"><span class="edition-star" aria-hidden="true">✳</span><span data-i18n="edition">En personlig liten hörna av internet</span></div>
           <h1 id="hero-title"><span>Andreas</span><span class="surname">Wik<span class="title-dot">.</span><svg class="title-spark" viewBox="0 0 90 90" aria-hidden="true"><path d="m44 7 3 27L70 17 56 42l28 4-29 8 12 24-24-19-16 24 4-30L7 43l28-5Z"/></svg></span></h1>
-          <p class="intro" data-i18n="intro">Nyfiken av naturen. Skapare av digitala saker. Och en och annan omväg.</p>
-          <p class="description" data-i18n="description">Hej, jag är Andreas! Här samlar jag så småningom det jag bygger, funderar på och inte riktigt kan låta bli att testa.</p>
+          <p class="intro" data-i18n="intro">Från idé till verklighet.</p>
+          <p class="description" data-i18n="description">Jag är utvecklare med en förkärlek för nya idéer, kreativa projekt och digitala lösningar på vardagliga problem.</p>
         </div>
-        <figure class="illustration">
-          <svg class="portrait-placeholder" viewBox="0 0 520 530" role="img" aria-labelledby="portrait-title">
-            <title id="portrait-title">Plats för en framtida tecknad Andreas</title>
-            <defs>
-              <pattern id="halftone" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#86583C" opacity=".25"/></pattern>
-            </defs>
-            <path d="M65 204C48 90 161 51 285 65c123 14 181 113 167 228-12 108-114 173-235 151C102 424 52 327 65 204Z" fill="#F6BF3D"/>
-            <path d="M65 204C48 90 161 51 285 65c123 14 181 113 167 228-12 108-114 173-235 151C102 424 52 327 65 204Z" fill="url(#halftone)"/>
-            <path d="M78 148C115 64 222 41 321 80M435 199c30 111-19 201-107 237" fill="none" stroke="#292526" stroke-width="2" stroke-linecap="round"/>
-            <ellipse cx="260" cy="454" rx="157" ry="12" fill="#86583C" opacity=".13"/>
-            <path d="M124 443c5-80 26-119 85-131l7-35c-24-18-36-48-34-82-15-3-21-16-17-30 3-10 12-13 18-9-3-72 34-110 79-109 60 0 85 51 77 110 14-5 22 4 21 16-1 15-10 22-22 24-2 33-13 61-37 80l7 35c56 13 80 56 85 131" fill="#F6EBD2" stroke="#292526" stroke-width="3" stroke-linejoin="round" stroke-dasharray="8 8" opacity=".8"/>
-            <path d="M215 312c25 23 57 22 92 0" fill="none" stroke="#292526" stroke-width="2" stroke-dasharray="7 7" opacity=".5"/>
-            <text x="262" y="247" text-anchor="middle" font-family="'Bangers', Impact, sans-serif" font-size="115" fill="#86583C" transform="rotate(9 262 220)">?</text>
-            <g fill="none" stroke="#292526" stroke-width="3" stroke-linecap="round"><path d="m73 95-16-17m34 5-3-24m-28 57-24-5M428 353l19 9m-22 0 7 21"/><path d="m418 91 5-18 6 17 17 4-17 6-5 18-5-18-17-5Z" fill="#F3AC85"/></g>
-            <g transform="translate(370 398) rotate(17)"><path d="M0 0h17v85L8 102 0 85Z" fill="#D94132" stroke="#292526" stroke-width="2.5"/><path d="M0 13h17M0 80h17M8 102l-3-9h7" stroke="#292526" stroke-width="2"/><path d="M0 81 8 102 17 81" fill="#F6EBD2" stroke="#292526" stroke-width="2"/><path d="M6 16v60" stroke="#F3AC85" stroke-width="3"/></g>
-          </svg>
+        <figure class="workspace" data-bird-scale>
+          <div class="workspace-object workspace-plant">
+            <img class="workspace-art plant-pot" src="assets/illustrations/plant.png" width="1024" height="1536" alt="">
+            <img class="workspace-art plant-leaves" src="assets/illustrations/plant.png" width="1024" height="1536" alt="">
+          </div>
+          <div class="workspace-object workspace-trash-bin" data-trash-bin>
+            <div class="trash-bin-art">
+              <img class="workspace-art" src="assets/illustrations/trash-bin.png" width="624" height="765" alt="">
+              <div class="trash-bin-interior" aria-hidden="true"></div>
+            </div>
+          </div>
+          <div class="workspace-object workspace-desk">
+            <img class="workspace-art" src="assets/illustrations/workspace/desk.png" width="1774" height="887" alt="">
+          </div>
+          <div class="workspace-object workspace-lamp">
+            <button type="button" class="lamp-switch" data-lamp-switch data-label="deskLamp" aria-label="Skrivbordslampa" aria-pressed="true">
+              <img class="workspace-art" src="assets/illustrations/workspace/lamp.png" width="1536" height="1024" alt="" draggable="false">
+              <span class="lamp-shade" aria-hidden="true"></span>
+            </button>
+          </div>
+          <div class="workspace-object workspace-books" data-bird-perch="53 17">
+            <img class="workspace-art" src="assets/illustrations/workspace/books.png" width="1536" height="1024" alt="">
+          </div>
+          <div class="workspace-object workspace-laptop">
+            <img class="workspace-art" src="assets/illustrations/workspace/laptop.png" width="1536" height="1024" alt="">
+          </div>
+          <div class="workspace-object workspace-candy-bag">
+            <img class="workspace-art" src="assets/illustrations/candy/bag.png" width="845" height="422" alt="">
+          </div>
+          <div class="workspace-object workspace-candy candy-sour-bottle">
+            <button type="button" class="candy-button" data-candy="sour-bottle" data-label="candySour" aria-label="Sur flaska">
+              <img class="workspace-art" src="assets/illustrations/candy/sour-bottle.png" width="205" height="254" alt="" draggable="false">
+            </button>
+          </div>
+          <div class="workspace-object workspace-candy candy-raspberry">
+            <button type="button" class="candy-button" data-candy="raspberry" data-label="candyRaspberry" aria-label="Hallongodis">
+              <img class="workspace-art" src="assets/illustrations/candy/raspberry.png" width="205" height="197" alt="" draggable="false">
+            </button>
+          </div>
+          <div class="workspace-object workspace-candy candy-cola-bottle">
+            <button type="button" class="candy-button" data-candy="cola-bottle" data-label="candyCola" aria-label="Colaflaska">
+              <img class="workspace-art" src="assets/illustrations/candy/cola-bottle.png" width="180" height="247" alt="" draggable="false">
+            </button>
+          </div>
+          <div class="workspace-object workspace-candy candy-liquorice-skull">
+            <button type="button" class="candy-button" data-candy="liquorice-skull" data-label="candyLiquorice" aria-label="Lakritsskalle">
+              <img class="workspace-art" src="assets/illustrations/candy/liquorice-skull.png" width="235" height="243" alt="" draggable="false">
+            </button>
+          </div>
+          <div class="workspace-object workspace-candy candy-raspberry-skull">
+            <button type="button" class="candy-button" data-candy="raspberry-skull" data-label="candyRaspberrySkull" aria-label="Hallonskalle">
+              <img class="workspace-art" src="assets/illustrations/candy/raspberry-skull.png" width="230" height="243" alt="" draggable="false">
+            </button>
+          </div>
+          <div class="workspace-object workspace-candy candy-chocolate">
+            <button type="button" class="candy-button" data-candy="chocolate" data-label="candyChocolate" aria-label="Chokladbit">
+              <img class="workspace-art" src="assets/illustrations/candy/chocolate.png" width="220" height="185" alt="" draggable="false">
+            </button>
+          </div>
+          <div class="workspace-object workspace-paper-ball">
+            <button type="button" class="paper-ball-button" data-paper-ball data-label="paperBall" aria-label="Kasta pappersbollen i papperskorgen">
+              <img class="workspace-art" src="assets/illustrations/paper-ball.png" width="399" height="377" alt="" draggable="false">
+            </button>
+          </div>
+          <div class="workspace-object workspace-andreas">
+            <img class="workspace-art" src="assets/characters/andreas-coffee.png" width="1024" height="1536" alt="Illustration av Andreas Wik" data-alt="portrait">
+            <img class="workspace-art andreas-face-layer" data-andreas-expression="half" src="assets/characters/eyes-half.png" width="1024" height="1536" alt="" hidden>
+            <img class="workspace-art andreas-face-layer" data-andreas-expression="closed" src="assets/characters/eyes-closed.png" width="1024" height="1536" alt="" hidden>
+            <span class="coffee-steam" aria-hidden="true"></span>
+          </div>
         </figure>
       </section>
+      <section id="projects" class="projects" aria-labelledby="projects-title" tabindex="-1">
+        <h2 id="projects-title" class="projects-title"><span data-i18n="projects">Projekt</span><span aria-hidden="true">.</span></h2>
+
+        <article class="project-feature">
+          <img class="project-illustration" data-bird-perch="27 8" src="assets/projects/project-sadla-om.png" width="1536" height="1024" loading="lazy" decoding="async" alt="">
+          <div class="project-copy">
+            <h3>Sadla om</h3>
+            <p data-i18n="sadlaOmDescription">Vad skulle du kunna jobba med istället? Sadla om hjälper människor att upptäcka nya karriärmöjligheter utifrån vilka de är, vad de kan och vad de vill göra framöver.</p>
+            <span class="project-status" data-i18n="sadlaOmStatus">Vilken sekund som helst …</span>
+          </div>
+        </article>
+
+        <article class="project-feature project-feature-reversed">
+          <img class="project-illustration" data-bird-perch="41 18" src="assets/projects/project-jenny.png" width="1536" height="1024" loading="lazy" decoding="async" alt="">
+          <div class="project-copy">
+            <h3>Jenny – Livet på riktigt</h3>
+            <p data-i18n="jennyDescription">En webbplats för en personlig tränare som själv gjort en fantastisk resa och idag hjälper andra att förändra sina liv genom träning och hälsa.</p>
+          </div>
+        </article>
+
+        <figure class="projects-sign" data-future-bird-perch="51 16">
+          <img src="assets/projects/more-coming-sign.png" width="1774" height="887" loading="lazy" decoding="async" alt="">
+          <figcaption data-i18n="moreProjects">Mer är på gång.</figcaption>
+        </figure>
+        <aside class="eraser-note">
+          <a class="eraser-note-mark" href="https://www.youtube.com/watch?v=nt9rauBh5Sk" target="_blank" rel="noopener noreferrer" data-label="eraserVideo" aria-label="Öppna en YouTube-video i en ny flik">
+            <img class="eraser-note-smudge" src="assets/illustrations/decorations/graphite-smudges/graphite-dust.png" width="223" height="154" alt="">
+            <img class="eraser-note-swipe" src="assets/illustrations/decorations/graphite-smudges/smudge-with-eraser-swipe.png" width="181" height="146" alt="">
+            <svg class="eraser-note-crumbs" viewBox="0 0 90 30" aria-hidden="true">
+              <path d="m18 13 3-2 2 2-2 2Zm13 8 2-1 2 2-4 1Zm10-9 4-2 1 2-3 2Zm10 10 2-2 3 2-2 2Zm13-5 2-2 3 1-2 2Zm11 8 2-1 1 2-2 1Z"/>
+            </svg>
+          </a>
+          <div class="eraser-note-copy">
+            <svg class="eraser-note-arrow" viewBox="0 0 36 22" aria-hidden="true">
+              <path d="M33 17C28 9 18 5 5 8m7-5L4 8l8 3"/>
+            </svg>
+            <p data-i18n="eraserNote">13 av 14 symboler. AI drog gränsen där.</p>
+          </div>
+        </aside>
+      </section>
+      <section id="about" class="about" aria-labelledby="about-title" tabindex="-1">
+        <h2 id="about-title" class="projects-title"><span data-i18n="about">Om mig</span><span aria-hidden="true">.</span></h2>
+        <div class="about-feature">
+          <div class="about-bubble">
+            <svg class="about-bubble-paper" viewBox="0 0 330 120" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M22 10C63 2 134 5 169 4c47-1 116-1 139 8 15 5 18 19 18 44 0 30-7 48-21 52-28 9-91 8-134 8-45-1-121 2-147-6C8 105 3 88 4 60 4 32 7 16 22 10Z"/>
+            </svg>
+            <svg class="about-bubble-tail" viewBox="0 0 44 30" aria-hidden="true">
+              <path class="about-bubble-tail-fill" d="M3 3 27 1q2 13 14 26Q19 22 3 3Z"/>
+              <path class="about-bubble-tail-line" d="M3 5q16 17 38 22Q29 14 27 4"/>
+            </svg>
+            <p data-i18n="aboutInvitation">Hör av dig om du vill bygga nåt kul!</p>
+            <a class="about-contact-link" href="#contact"><span data-i18n="aboutHello">Säg hej!</span> <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="about-scene" role="img" aria-label="Andreas lagar mat och Yasmine planterar om en växt" data-label="aboutScene">
+            <div class="about-object about-andreas">
+              <img src="assets/characters/andreas-cooking.png" width="1024" height="1536" loading="lazy" decoding="async" alt="">
+            </div>
+            <div class="about-object about-yasmine">
+              <img src="assets/characters/yasmine-planting.png" width="1024" height="1536" loading="lazy" decoding="async" alt="">
+            </div>
+            <div class="about-object about-island" data-future-bird-perch="47 18">
+              <img src="assets/illustrations/about/kitchen-island.png" width="1536" height="1024" loading="lazy" decoding="async" alt="">
+            </div>
+            <div class="about-object about-pot">
+              <img src="assets/illustrations/about/cooking-pot-v2.png" width="1774" height="887" loading="lazy" decoding="async" alt="">
+            </div>
+            <div class="about-object about-board">
+              <img src="assets/illustrations/about/cutting-board-v2.png" width="2172" height="724" loading="lazy" decoding="async" alt="">
+            </div>
+            <div class="about-object about-spices">
+              <img src="assets/illustrations/about/spices.png" width="1536" height="1024" loading="lazy" decoding="async" alt="">
+            </div>
+            <div class="about-object about-mortar">
+              <img src="assets/illustrations/about/mortar-v2.png" width="1774" height="887" loading="lazy" decoding="async" alt="">
+            </div>
+            <div class="about-object about-cookware">
+              <img src="assets/illustrations/about/cookware.png" width="1536" height="1024" loading="lazy" decoding="async" alt="">
+            </div>
+            <div class="about-object about-shoes">
+              <img src="assets/illustrations/about/running-shoes.png" width="997" height="760" loading="lazy" decoding="async" alt="">
+            </div>
+            <div class="about-object about-vape">
+              <img src="assets/illustrations/about/pink-vape.png" width="1068" height="1473" loading="lazy" decoding="async" alt="">
+            </div>
+            <div class="about-object about-books">
+              <img src="assets/illustrations/workspace/books.png" width="1536" height="1024" loading="lazy" decoding="async" alt="">
+            </div>
+            <div class="about-object about-candy-bag">
+              <img src="assets/illustrations/candy/bag.png" width="845" height="422" loading="lazy" decoding="async" alt="">
+            </div>
+            <div class="about-object about-candy-bottle">
+              <img src="assets/illustrations/candy/sour-bottle.png" width="205" height="254" loading="lazy" decoding="async" alt="">
+            </div>
+            <div class="about-object about-candy-raspberry">
+              <img src="assets/illustrations/candy/raspberry.png" width="205" height="197" loading="lazy" decoding="async" alt="">
+            </div>
+            <div class="about-object about-cup">
+              <img src="assets/characters/andreas-coffee.png" width="1024" height="1536" loading="lazy" decoding="async" alt="">
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="contact" class="contact" aria-labelledby="contact-title" tabindex="-1">
+        <h2 id="contact-title" class="projects-title"><span data-i18n="contact">Kontakt</span><span aria-hidden="true">.</span></h2>
+        <div class="contact-feature">
+          <a class="contact-telephone" href="mailto:hej@awik.io" data-label="contactTelephone" aria-label="Skicka e-post till hej@awik.io">
+            <img src="assets/illustrations/contact/telephone.png" width="1536" height="1024" loading="lazy" decoding="async" alt="">
+          </a>
+          <div class="contact-copy">
+            <p data-i18n="aboutHello">Säg hej!</p>
+            <a href="mailto:hej@awik.io">hej@awik.io</a>
+          </div>
+        </div>
+      </section>
     </main>
+    <footer class="site-footer">© 2026 Andreas Wik</footer>
   </div>
+  <div class="illustrator-hand" aria-hidden="true">
+    <div class="illustrator-hand-sway">
+      <img src="assets/illustrations/hand-with-pencil.png" width="1753" height="897" decoding="async" alt="" draggable="false">
+    </div>
+  </div>
+  <div class="bird-layer" aria-hidden="true"></div>
 </body>
 </html>

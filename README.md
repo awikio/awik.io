@@ -12,11 +12,17 @@ python3 -m http.server 4173 --bind 127.0.0.1
 
 Visit http://127.0.0.1:4173.
 
-- `index.html`: header, hero, and an inline SVG illustration placeholder.
+- `index.html`: navigation, illustrated sections, and contact information.
 - `styles.css`: palette, paper texture, typography, and responsive layout.
 - `script.js`: Swedish/English copy, browser language detection, and manual preference stored as `awik-language` in localStorage. Languages other than Swedish default to English.
 - `404.html`: existing error page, unchanged.
 
-Fonts (Bangers, DM Sans, Patrick Hand) load from Google Fonts with system fallbacks. The paper texture and illustration are inline SVG; no image service is required. The existing Google Analytics integration is unchanged.
+Fonts (Bangers, DM Sans, Patrick Hand) load from Google Fonts with system fallbacks. The paper texture is inline SVG, and the workspace uses the supplied PNGs from `assets/illustrations/workspace/` and `assets/characters/`. The existing Google Analytics integration is unchanged.
 
-Future navigation labels are intentionally non-interactive until those sections exist. No ambient animations are implemented. Nothing is automatically published.
+GitHub Pages publishes from the root of `main`.
+
+## Workspace composition
+
+Each `.workspace-object` uses coordinates on a shared 1000 × 675 canvas. Set `--x`, `--y`, and `--width` in scene units, accounting for the PNG’s transparent padding. Set `--layer` for stacking, `--angle` for the static rotation, and `--pivot` for the transform origin. The outer element holds those settings. Its inner `.workspace-art` image can be transformed independently.
+
+`bird.js` manages a single blue tit. Add `data-bird-perch="x y"` to an illustration or its wrapper to register another landing spot. The bird visits the perches in document order. The coordinates are percentages of that object’s PNG, including its transparent margins. The pose definitions in `bird.js` set each sprite’s scale and anchor relative to its visible artwork.
