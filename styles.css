@@ -755,25 +755,56 @@
 .about-mortar          { --x: 447; --y: 320; --width: 91;  --layer: 3; }
 .about-cookware        { --x: 158; --y: 429; --width: 224; --layer: 3; }
 .about-shoes           { --x: 826; --y: 589; --width: 101; --layer: 3; --angle: -5deg; }
-.about-vape            { --x: 519; --y: 331; --width: 23;  --layer: 5; --angle: 8deg; }
+.about-vape            { --x: 535; --y: 335; --width: 23;  --layer: 5; --angle: 2deg; }
 .about-books           { --x: 466; --y: 481; --width: 88;  --layer: 3; }
 .about-candy-bag       { --x: 372; --y: 511; --width: 81;  --layer: 3; --angle: -5deg; }
 .about-candy-bottle    { --x: 447; --y: 535; --width: 10;  --layer: 4; --angle: 47deg; }
 .about-candy-raspberry { --x: 463; --y: 541; --width: 10;  --layer: 4; --angle: -17deg; }
-.about-cup             { --x: 553; --y: 327; --width: 20;  --layer: 4; }
-
-/* Reuse the cup from the coffee portrait, masking out the hand and sleeve. */
-.about-cup {
-  aspect-ratio: 100 / 124;
-  overflow: clip;
-  clip-path: polygon(20% 1%, 68% 0, 94% 5%, 99% 11%, 93% 87%, 85% 95%, 66% 99%, 33% 98%, 12% 93%, 4% 86%, 0 12%, 4% 6%);
+.about-vape::before {
+  content: "";
+  position: absolute;
+  inset: auto 16% 6%;
+  height: 12%;
+  background: radial-gradient(ellipse, #39291965, transparent 70%);
+  pointer-events: none;
 }
 
-.about-cup img {
+.vape-button {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.vape-button::after {
+  content: "";
   position: absolute;
-  top: -501.61%;
-  left: -428%;
-  width: 1024%;
+  inset: -20% -30%;
+}
+
+.vape-puff {
+  position: absolute;
+  left: 45%;
+  top: 8%;
+  width: 570%;
+  aspect-ratio: 1.65;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform-origin: 12% 84%;
+  transform: translate(-5%, -92%) scale(.75);
+  background:
+    radial-gradient(ellipse at 21% 68%, #eae2d4 0 15%, transparent 16%),
+    radial-gradient(ellipse at 36% 48%, #f6f0e2 0 22%, transparent 23%),
+    radial-gradient(ellipse at 59% 48%, #f9f4e9 0 27%, transparent 28%),
+    radial-gradient(ellipse at 78% 39%, #eee7da 0 17%, transparent 18%),
+    radial-gradient(ellipse at 63% 62%, #e9e1d3 0 22%, transparent 23%);
+  filter: drop-shadow(0 1px 1px #685b4e45);
 }
 
 @media (width <= 850px) {
