@@ -5,7 +5,7 @@ const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const poofImage = new Image(295, 220);
 poofImage.className = 'candy-poof';
 poofImage.alt = '';
-poofImage.src = 'assets/illustrations/candy/poof.png';
+poofImage.src = 'assets/illustrations/candy/poof.webp';
 
 export function eatCandy(id) {
   const button = buttons.get(id);

@@ -13,10 +13,10 @@
   async function loadSprite(name, { width, anchor: [anchorX, anchorY] }) {
     const image = new Image();
     image.alt = '';
-    image.src = `assets/characters/bird/${name}.png`;
+    image.src = `assets/characters/bird/${name}.webp`;
     await image.decode();
 
-    // Measure a small sample so transparent PNG margins do not affect scale or alignment.
+    // Measure a small sample so transparent image margins do not affect scale or alignment.
     const canvas = document.createElement('canvas');
     const scale = 256 / Math.max(image.naturalWidth, image.naturalHeight);
     canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));

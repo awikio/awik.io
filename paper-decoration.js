@@ -11,7 +11,9 @@
     'pencil-symbols': [
       'star-of-david', 'christian-cross', 'hammer-and-sickle', 'crescent-and-star',
       'circled-a', 'peace-symbol', 'inverted-pentagram', 'yin-yang', 'all-seeing-eye',
-      'atom', 'question-mark', 'skull', 'unfinished-smiley'
+      'atom', 'question-mark', 'skull', 'unfinished-smiley',
+      'ouroboros', 'eye-of-horus', 'inverted-cross', 'square-and-compasses',
+      'alchemical-sulfur', 'chaos-star', 'ankh', 'labyrinth', 'ufo'
     ],
     'graphite-smudges': [
       'hand-transfer', 'erased-pencil-strokes', 'fingerprint-fragments',
@@ -27,7 +29,7 @@
   // Each position is keyed to an existing whitespace area and follows its layout.
   // Entries give the horizontal fraction, vertical edge and offset, and width range.
   const slots = [
-    { anchor: '.hero', x: .36, edge: 'top', offset: 17, type: symbol, size: [22, 30], opacity: [.20, .31] },
+    { anchor: '.hero', x: .36, edge: 'top', offset: 17, type: symbol, motif: 'yin-yang', size: [22, 30], opacity: [.20, .31] },
     { anchor: '.hero-copy', x: .79, edge: 'bottom', offset: 18, type: symbol, size: [17, 22], density: 'mobile', opacity: [.21, .34] },
     { anchor: '.hero', x: .93, edge: 'top', offset: 57, type: symbol, size: [30, 43], density: 'tablet' },
     { anchor: '.hero', x: .51, gutter: 'left', edge: 'bottom', offset: -148, type: symbol, size: [28, 38], density: 'desktop' },
@@ -49,7 +51,11 @@
     { anchor: '#about', x: .83, edge: 'top', offset: 68, type: smudge, size: [55, 81], density: 'desktop' },
     { anchor: '#about', x: .91, edge: 'top', offset: 127, type: symbol, size: [26, 43], density: 'tablet', opacity: [.22, .38] },
     { anchor: '.about-feature', x: .77, edge: 'bottom', offset: 37, type: smudge, size: [29, 47] },
+    { anchor: '.projects-sign', x: .12, edge: 'top', offset: -14, type: symbol, size: [17, 24], density: 'mobile', opacity: [.20, .32] },
     { anchor: '.about-feature', x: .58, edge: 'bottom', offset: 57, type: symbol, size: [19, 30], opacity: [.18, .32] },
+    { anchor: '#about', x: .89, edge: 'top', offset: 45, type: symbol, size: [17, 26], density: 'mobile', opacity: [.20, .33] },
+    { anchor: '#contact', x: .94, edge: 'top', offset: 64, type: symbol, size: [15, 23], density: 'mobile', opacity: [.19, .32] },
+    { anchor: '.contact-feature', x: .18, edge: 'bottom', offset: 39, type: symbol, size: [16, 25], density: 'mobile', opacity: [.20, .35] },
     { anchor: '.about-feature', x: .19, edge: 'bottom', offset: 79, type: stroke, size: [41, 74], density: 'desktop', chance: .8 }
   ];
 
@@ -60,10 +66,12 @@
     if (!anchor) continue;
 
     const pool = illustrations[slot.type];
-    const [name] = pool.splice(Math.floor(Math.random() * pool.length), 1);
+    const index = slot.motif ? pool.indexOf(slot.motif) : Math.floor(Math.random() * pool.length);
+    const [name] = pool.splice(index, 1);
     const mark = new Image();
     mark.src = `assets/illustrations/decorations/${slot.type}/${name}.png`;
     mark.alt = '';
+    mark.loading = 'lazy';
     mark.decoding = 'async';
     mark.className = 'paper-mark';
     mark.dataset.density = slot.density ?? 'all';
@@ -105,27 +113,4 @@
   window.addEventListener('resize', placeMarks);
   document.fonts.ready.then(placeMarks);
   placeMarks();
-
-  const hand = document.querySelector('.illustrator-hand img');
-  const animatedHand = matchMedia('(width >= 1560px) and (prefers-reduced-motion: no-preference)');
-  let twitchTimer;
-  let twitch;
-  function scheduleTwitch() {
-    clearTimeout(twitchTimer);
-    twitch?.cancel();
-    if (!hand || !animatedHand.matches || document.hidden) return;
-    twitchTimer = setTimeout(() => {
-      twitch = hand.animate([
-        { transform: 'none' },
-        { transform: 'translateY(-1.3px) rotate(.5deg)', offset: .26 },
-        { transform: 'translateY(.45px) rotate(-.2deg)', offset: .54 },
-        { transform: 'none' }
-      ], { duration: 540, easing: 'ease-out' });
-      twitch.onfinish = scheduleTwitch;
-    }, random(17000, 45000));
-  }
-
-  animatedHand.addEventListener('change', scheduleTwitch);
-  document.addEventListener('visibilitychange', scheduleTwitch);
-  scheduleTwitch();
 })();

@@ -1,8 +1,8 @@
 :root{--paper:#F6EBD2;--ink:#292526;--red:#D94132;--blue:#357DA8;--yellow:#F6BF3D;--peach:#F3AC85;--coffee:#86583C;color-scheme:light}
-*{box-sizing:border-box}html{background:var(--paper)}body{margin:0;color:var(--ink);font-family:'DM Sans',sans-serif;-webkit-font-smoothing:antialiased;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.76' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%2386583C' opacity='.045' filter='url(%23n)' d='M0 0h180v180H0z'/%3E%3C/svg%3E")}button,a{-webkit-tap-highlight-color:transparent}a{color:inherit}button{font:inherit}button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:6px}.skip-link{position:absolute;left:20px;top:-80px;background:var(--paper);padding:12px;z-index:10}.skip-link:focus{top:10px}.page-shell{max-width:1440px;margin:auto;padding:0 6.2%}.site-header{display:flex;align-items:center;gap:45px;min-height:126px;position:relative}.wordmark{font-family:'Bangers',Impact,sans-serif;font-size:43px;text-decoration:none;letter-spacing:1px;position:relative;white-space:nowrap}.wordmark>span:first-child{color:var(--red)}.logo-star{display:inline-block;color:var(--red);font-size:28px;vertical-align:top;margin:1px 0 0 8px;transform:rotate(12deg)}.navigation{display:flex;align-items:center;gap:34px;margin-left:auto;font-size:14px;font-weight:600}.nav-home{text-decoration:none;position:relative}.nav-home:after{content:'';position:absolute;left:-5px;right:-5px;height:5px;bottom:-9px;border-top:3px solid var(--red);border-radius:50%;transform:rotate(-5deg)}.future-nav{color:#746957;position:relative;cursor:default}.languages{display:flex;align-items:center;gap:7px;padding-left:27px;border-left:1px solid #b9aa8c;font-size:12px}.languages button{border:0;background:transparent;color:var(--coffee);padding:7px;cursor:pointer;font-weight:700}.languages button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-radius:48% 43% 47% 41%;transform:rotate(-5deg)}.hero{display:grid;grid-template-columns:minmax(0,42fr) minmax(0,58fr);align-items:center;gap:20px;padding:78px 0 68px;min-height:710px}h1{font-family:'Bangers',Impact,'Arial Narrow',sans-serif;font-weight:400;font-size:clamp(88px,10.4vw,150px);line-height:.88;letter-spacing:1px;margin:0 0 28px;transform:rotate(-3deg);transform-origin:left center}h1>span{display:block}.surname{color:var(--red);position:relative;width:max-content;margin-top:9px}.title-dot{color:var(--ink)}.title-spark{width:57px;height:57px;fill:var(--blue);stroke:var(--ink);stroke-width:2;position:absolute;right:-91px;top:31px;transform:rotate(8deg)}.intro{font-size:clamp(19px,1.8vw,23px);font-weight:700;line-height:1.5;max-width:420px;margin:0 0 10px;letter-spacing:-.5px}.description{font-size:15px;line-height:1.85;max-width:390px;margin:0;color:#655747}
+*{box-sizing:border-box}html{background:var(--paper)}body{margin:0;color:var(--ink);font-family:'DM Sans',sans-serif;-webkit-font-smoothing:antialiased;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.76' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%2386583C' opacity='.045' filter='url(%23n)' d='M0 0h180v180H0z'/%3E%3C/svg%3E")}button,a{-webkit-tap-highlight-color:transparent}a{color:inherit}button{font:inherit}button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:6px}.skip-link{position:absolute;left:20px;top:-80px;background:var(--paper);padding:12px;z-index:10}.skip-link:focus{top:10px}.page-shell{max-width:1440px;margin:auto;padding:0 6.2%}.site-header{display:flex;align-items:center;gap:45px;min-height:126px;position:relative}.wordmark{font-family:'Bangers',Impact,sans-serif;font-size:43px;text-decoration:none;letter-spacing:1px;position:relative;white-space:nowrap}.wordmark>span:first-child{color:var(--red)}.logo-star{display:inline-block;width:28px;height:28px;fill:none;stroke:var(--red);stroke-width:3.5;stroke-linecap:round;vertical-align:top;margin:3px 0 0 8px;transform:rotate(12deg)}.navigation{display:flex;align-items:center;gap:34px;margin-left:auto;font-size:14px;font-weight:600}.nav-home{text-decoration:none;position:relative}.nav-home:after{content:'';position:absolute;left:-5px;right:-5px;height:5px;bottom:-9px;border-top:3px solid var(--red);border-radius:50%;transform:rotate(-5deg)}.future-nav{color:#746957;position:relative;cursor:default}.languages{display:flex;align-items:center;gap:7px;padding-left:27px;border-left:1px solid #b9aa8c;font-size:12px}.languages button{border:0;background:transparent;color:var(--coffee);padding:7px;cursor:pointer;font-weight:700}.languages button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-radius:48% 43% 47% 41%;transform:rotate(-5deg)}.hero{display:grid;grid-template-columns:minmax(0,42fr) minmax(0,58fr);align-items:center;gap:20px;padding:78px 0 68px;min-height:710px}h1{font-family:'Bangers',Impact,'Arial Narrow',sans-serif;font-weight:400;font-size:clamp(88px,10.4vw,150px);line-height:.88;letter-spacing:1px;margin:0 0 28px;transform:rotate(-3deg);transform-origin:left center}h1>span{display:block}.surname{color:var(--red);position:relative;width:max-content;margin-top:9px}.title-dot{color:var(--ink)}.title-spark{width:57px;height:57px;fill:var(--blue);stroke:var(--ink);stroke-width:2;position:absolute;right:-91px;top:31px;transform:rotate(8deg)}.intro{font-size:clamp(19px,1.8vw,23px);font-weight:700;line-height:1.5;max-width:420px;margin:0 0 10px;letter-spacing:-.5px}.description{font-size:15px;line-height:1.85;max-width:390px;margin:0;color:#655747}
 @media(min-width:1440px){.page-shell{padding:0 90px}}
 @media(max-width:1000px){.site-header{gap:23px}.navigation{gap:22px}.languages{padding-left:17px}.hero{gap:12px;padding-top:65px;min-height:670px}.intro{font-size:20px}.description{font-size:14px}}
-@media(max-width:700px){.page-shell{padding:0 7%}.site-header{flex-wrap:wrap;min-height:auto;padding:23px 0 20px;gap:24px}.wordmark{font-size:36px}.logo-star{font-size:24px}.languages{margin-left:auto;border:0;padding:0}.navigation{order:3;margin:0;justify-content:space-between;width:100%;font-size:12px;padding-top:8px;gap:12px}.hero{grid-template-columns:1fr;padding:47px 0 40px;gap:35px;min-height:0}h1{font-size:clamp(min(94px,24vw),20vw,140px);margin-bottom:28px}.title-spark{width:44px;height:44px;right:-65px;top:20px}.intro{font-size:21px;max-width:360px}.description{font-size:15px;max-width:380px}}
+@media(max-width:700px){.page-shell{padding:0 7%}.site-header{flex-wrap:wrap;min-height:auto;padding:23px 0 20px;gap:24px}.wordmark{font-size:36px}.logo-star{width:24px;height:24px}.languages{margin-left:auto;border:0;padding:0}.navigation{order:3;margin:0;justify-content:space-between;width:100%;font-size:12px;padding-top:8px;gap:12px}.hero{grid-template-columns:1fr;padding:47px 0 40px;gap:35px;min-height:0}h1{font-size:clamp(min(94px,24vw),20vw,140px);margin-bottom:28px}.title-spark{width:44px;height:44px;right:-65px;top:20px}.intro{font-size:21px;max-width:360px}.description{font-size:15px;max-width:380px}}
 
 /* Shared 1000 × 675 canvas. Object coordinates include each PNG's transparent margins. */
 .workspace {
@@ -123,13 +123,13 @@
 .workspace-laptop::after {
   inset: 0;
   background: radial-gradient(ellipse at 17% 48%, #ffdb8534, transparent 53%);
-  mask: url("assets/illustrations/workspace/laptop.png") center / 100% 100% no-repeat;
+  mask: url("assets/illustrations/workspace/laptop.webp") center / 100% 100% no-repeat;
 }
 
 .workspace-candy-bag::after {
   inset: 0;
   background: radial-gradient(ellipse at 66% 26%, #ffda7d26, transparent 63%);
-  mask: url("assets/illustrations/candy/bag.png") center / 100% 100% no-repeat;
+  mask: url("assets/illustrations/candy/bag.webp") center / 100% 100% no-repeat;
 }
 
 .workspace-plant     { --x: 904; --y: 332; --width: 209; --layer: 1; pointer-events: none; }
@@ -177,7 +177,7 @@
   position: absolute;
   inset: 0;
   isolation: isolate;
-  --paper-in-bin: url("assets/illustrations/paper-ball.png") center 86% / 32% auto no-repeat;
+  --paper-in-bin: url("assets/illustrations/paper-ball.webp") center 86% / 32% auto no-repeat;
   background: var(--paper-in-bin);
 }
 
@@ -190,7 +190,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: url("assets/illustrations/trash-bin.png") center / 100% 100% no-repeat;
+  background: url("assets/illustrations/trash-bin.webp") center / 100% 100% no-repeat;
   mask: var(--paper-in-bin);
   mix-blend-mode: multiply;
 }
@@ -420,7 +420,70 @@
 }
 
 .eraser-note {
-  display: none;
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  align-items: center;
+  gap: 14px;
+  width: min(262px, 100%);
+  margin: 32px auto 0;
+  color: #665a52;
+  transform: rotate(-4deg);
+}
+
+.eraser-note-mark {
+  position: relative;
+  height: 66px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.eraser-note-mark img,
+.eraser-note-crumbs {
+  position: absolute;
+  height: auto;
+}
+
+.eraser-note-smudge {
+  inset: 3px auto auto 0;
+  width: 85px;
+  opacity: .63;
+  transform: rotate(12deg);
+}
+
+.eraser-note-swipe {
+  inset: 1px auto auto 16px;
+  width: 72px;
+  opacity: .8;
+  transform: rotate(-18deg);
+}
+
+.eraser-note-crumbs {
+  inset: auto auto -5px 0;
+  width: 90px;
+  fill: currentColor;
+  opacity: .53;
+}
+
+.eraser-note-copy {
+  position: relative;
+}
+
+.eraser-note-copy p {
+  margin: 0;
+  font: 17px / 1.18 'Patrick Hand', cursive;
+}
+
+.eraser-note-arrow {
+  position: absolute;
+  width: 27px;
+  left: -26px;
+  top: 6px;
+  fill: none;
+  stroke: currentColor;
+  opacity: .8;
+  stroke-width: 1.45;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 @media (width >= 1240px) {
@@ -429,72 +492,10 @@
   }
 
   .eraser-note {
-    display: grid;
-    grid-template-columns: 90px 1fr;
-    align-items: center;
-    gap: 14px;
     position: absolute;
     inset-inline-end: 2%;
     bottom: calc(clamp(90px, 11vw, 165px) + 52px);
-    width: 262px;
-    color: #665a52;
-    transform: rotate(-4deg);
-  }
-
-  .eraser-note-mark {
-    position: relative;
-    height: 66px;
-    cursor: pointer;
-    text-decoration: none;
-  }
-
-  .eraser-note-mark img,
-  .eraser-note-crumbs {
-    position: absolute;
-    height: auto;
-  }
-
-  .eraser-note-smudge {
-    inset: 3px auto auto 0;
-    width: 85px;
-    opacity: .63;
-    transform: rotate(12deg);
-  }
-
-  .eraser-note-swipe {
-    inset: 1px auto auto 16px;
-    width: 72px;
-    opacity: .8;
-    transform: rotate(-18deg);
-  }
-
-  .eraser-note-crumbs {
-    inset: auto auto -5px 0;
-    width: 90px;
-    fill: currentColor;
-    opacity: .53;
-  }
-
-  .eraser-note-copy {
-    position: relative;
-  }
-
-  .eraser-note-copy p {
     margin: 0;
-    font: 17px / 1.18 'Patrick Hand', cursive;
-  }
-
-  .eraser-note-arrow {
-    position: absolute;
-    width: 27px;
-    left: -26px;
-    top: 6px;
-    fill: none;
-    stroke: currentColor;
-    opacity: .8;
-    stroke-width: 1.45;
-    stroke-linecap: round;
-    stroke-linejoin: round;
   }
 }
 
@@ -827,8 +828,15 @@
 
 /* The paper layer sits behind the page and outside the independent bird layer. */
 .page-shell {
+  padding-inline: max(6.2%, env(safe-area-inset-left, 0px)) max(6.2%, env(safe-area-inset-right, 0px));
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
   position: relative;
   z-index: 1;
+}
+
+@media (width <= 700px) {
+  .page-shell { padding-inline: max(7%, env(safe-area-inset-left, 0px)) max(7%, env(safe-area-inset-right, 0px)); }
 }
 
 .paper-decorations {
@@ -862,22 +870,41 @@
 }
 
 .illustrator-hand {
-  display: none;
   position: fixed;
-  top: 40%;
-  z-index: 3;
+  bottom: calc(var(--hand-bottom) + env(safe-area-inset-bottom, 0px));
+  left: calc(env(safe-area-inset-left, 0px) - var(--hand-width) * .28);
+  width: var(--hand-width);
+  /* The fixed hand is a direct child of body, above the page and bird layers. */
+  z-index: 20;
   pointer-events: none;
   --wrist: 28% 56%;
+  --hand-bottom: 64px;
+  --hand-width: clamp(140px, 10vw, 170px);
 }
 
-@media (width >= 1560px) {
+@media (width <= 1050px) {
+  .illustrator-hand { --hand-width: clamp(110px, 12vw, 130px); }
+}
+
+@media (width <= 700px) {
   .illustrator-hand {
-    --hand-gutter: calc((100% - 1260px) / 2);
-    --hand-width: clamp(180px, calc(var(--hand-gutter) * 1.12), 240px);
-    display: block;
-    width: var(--hand-width);
-    left: min(-18px, calc(var(--hand-gutter) - var(--hand-width) - 18px));
+    --hand-width: clamp(75px, 20vw, 95px);
+    --hand-bottom: 39px;
   }
+}
+
+.illustrator-drawing {
+  position: absolute;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.illustrator-hand-sway { position: relative; }
+
+.illustrator-pencil-tip {
+  position: absolute;
+  left: 95.1%;
+  top: 98.2%;
 }
 
 .illustrator-hand img {
