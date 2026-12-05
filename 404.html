@@ -24,6 +24,8 @@
 
     .missing-scene {
       display: grid;
+      grid-template-columns: minmax(0, 35%) minmax(0, 1fr);
+      column-gap: clamp(16px, 4vw, 36px);
       justify-items: center;
       width: min(100%, 760px);
       margin-inline: auto;
@@ -31,11 +33,12 @@
     }
 
     .missing-poster {
+      grid-area: 1 / 2;
       position: relative;
       z-index: 1;
       justify-self: end;
-      max-width: 90%;
-      margin: 0 12% clamp(-58px, -6vw, -16px) 0;
+      max-width: 100%;
+      margin: 0 18% clamp(-58px, -6vw, -16px) 0;
       padding: 14px clamp(14px, 2.4vw, 30px) 17px;
       border: 1px solid #aa8e65;
       border-radius: 2px 3px 7px 1px;
@@ -67,6 +70,7 @@
     }
 
     .missing-sofa {
+      grid-area: 2 / 1 / 3 / -1;
       display: block;
       width: 100%;
       height: auto;
@@ -74,30 +78,46 @@
 
     .missing-home {
       z-index: 1;
-      justify-self: end;
-      margin: clamp(-22px, -2vw, -7px) 11% 0 0;
-      padding: 9px 16px;
+      grid-area: 1 / 1;
+      position: relative;
+      justify-self: start;
+      align-self: start;
+      max-width: 95%;
+      margin: clamp(3px, 1.6vw, 20px) 0 18px 5%;
+      padding: 9px clamp(8px, 1.4vw, 14px);
       min-height: 44px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: .28em;
+      display: inline-block;
       border: 1px solid #a48d65;
       border-radius: 3px 5px 3px 4px;
       background: repeating-linear-gradient(transparent 0 10px, #b18f7729 10px 11px), #fff5da;
       color: #98352b;
-      box-shadow: 2px 3px 0 #86583c36;
-      font: clamp(21px, 3.6vw, 29px) / 1.15 'Patrick Hand', cursive;
+      box-shadow: 1px 2px 2px #513a2326;
+      font: clamp(18px, 2.8vw, 25px) / 1.08 'Patrick Hand', cursive;
       text-underline-offset: .15em;
-      transform: rotate(-5deg);
+      transform: rotate(-6deg);
+    }
+
+    .missing-home::before {
+      content: '';
+      position: absolute;
+      inset: -7px auto auto 50%;
+      width: 36px;
+      height: 13px;
+      transform: translateX(-50%) rotate(9deg);
+      background: #d7bb79bb;
+      clip-path: polygon(0 6%, 96% 0, 100% 30%, 94% 52%, 100% 79%, 97% 98%, 2% 94%, 5% 72%, 0 53%, 4% 29%);
     }
 
     .missing-home:hover { text-decoration-thickness: .13em; }
 
     @media (max-width: 480px) {
       .missing-scene { padding-block-start: clamp(24px, 10vh, 85px); }
-      .missing-poster { margin-block-end: 6px; margin-inline-end: 6%; }
-      .missing-home { margin-inline-end: 9%; }
+      .missing-poster { margin-block-end: 6px; margin-inline-end: 3%; }
+      .missing-home { margin-inline-start: 2%; }
+    }
+
+    @media (481px <= width <= 850px) {
+      .missing-poster { margin-inline-end: 6%; }
     }
   </style>
 </head>
@@ -113,10 +133,10 @@
     </header>
     <main class="missing-scene">
       <h1 class="missing-poster"><span class="missing-poster-number" aria-hidden="true">404</span><span id="missing-message">Den här sidan finns inte.</span></h1>
+      <a class="missing-home" href="/"><span id="missing-home-label">Prova åt det här hållet.</span>&nbsp;<span aria-hidden="true">→</span></a>
       <img class="missing-sofa" src="/assets/illustrations/andreas-reading.webp"
            srcset="/assets/illustrations/andreas-reading-small.webp 760w, /assets/illustrations/andreas-reading.webp 1520w"
            sizes="(min-width: 880px) 760px, 86vw" width="1520" height="760" alt="Andreas halvligger på en soffa och läser en bok." fetchpriority="high">
-      <a class="missing-home" href="/"><span id="missing-home-label">Till startsidan</span><span aria-hidden="true">→</span></a>
     </main>
   </div>
   <script>
@@ -126,7 +146,7 @@
           title: 'Sidan finns inte',
           message: 'Den här sidan finns inte.',
           illustration: 'Andreas halvligger på en soffa och läser en bok.',
-          home: 'Till startsidan',
+          home: 'Prova åt det här hållet.',
           language: 'Välj språk',
           logo: 'awik.io — startsida'
         },
@@ -134,7 +154,7 @@
           title: 'Page not found',
           message: 'This page does not exist.',
           illustration: 'Andreas reclines on a sofa and reads a book.',
-          home: 'Back to home',
+          home: 'Try this way.',
           language: 'Choose language',
           logo: 'awik.io — home'
         }
