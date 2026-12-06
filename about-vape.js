@@ -8,6 +8,7 @@
 
   button.addEventListener('click', () => {
     animation?.cancel();
+    button.setAttribute('data-glow-paused', '');
     animation = puff.animate(motion.matches
       ? [{ visibility: 'visible', opacity: .8 }, { visibility: 'visible', opacity: .8 }]
       : [
@@ -16,6 +17,11 @@
           { visibility: 'visible', opacity: 0, transform: 'translate(25%, -116%) scale(1.1)' }
         ],
     { duration: motion.matches ? 220 : 950, easing: 'ease-out' });
+    const current = animation;
+    const restoreGlow = () => {
+      if (animation === current) button.removeAttribute('data-glow-paused');
+    };
+    current.finished.then(restoreGlow, restoreGlow);
   });
 
   motion.addEventListener('change', () => animation?.cancel());

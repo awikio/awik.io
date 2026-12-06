@@ -66,6 +66,8 @@
     constructor(layer, sprites, perches) {
       this.layer = layer;
       this.perches = perches;
+      this.sections = perches.map(perch => perch.closest('section'));
+      this.scenes = [...new Set(this.sections)];
       this.perchIndex = 0;
       this.element = document.createElement('div');
       this.element.className = 'workspace-bird';
@@ -88,8 +90,83 @@
       this.motion = matchMedia('(prefers-reduced-motion: reduce)');
       this.motion.addEventListener('change', () => this.updateMotion());
       document.addEventListener('visibilitychange', () => this.updateVisibility());
+      window.addEventListener('scroll', () => this.queueSectionCheck(), { passive: true });
       this.updatePosition();
       this.updateMotion();
+    }
+
+    visibleSection() {
+      // Compare how much viewport space each section occupies, even if it is taller than the viewport.
+      let section = null;
+      let largest = 0;
+      for (const scene of this.scenes) {
+        const { top, bottom } = scene.getBoundingClientRect();
+        const visible = Math.min(bottom, window.innerHeight) - Math.max(top, 0);
+        if (visible <= largest) continue;
+        largest = visible;
+        section = scene;
+      }
+      return section;
+    }
+
+    queueSectionCheck() {
+      if (this.sectionFrame || document.hidden || this.motion.matches) return;
+      this.sectionFrame = requestAnimationFrame(() => {
+        this.sectionFrame = null;
+        this.checkSection();
+      });
+    }
+
+    checkSection() {
+      const section = this.visibleSection();
+      if (section === this.candidate) return;
+      this.candidate = section;
+      clearTimeout(this.dwellTimer);
+      if (!section) return;
+      if (section === this.activeSection) {
+        this.followSection();
+        return;
+      }
+      this.dwellTimer = setTimeout(() => {
+        if (document.hidden || this.motion.matches) return;
+        if (this.visibleSection() !== section) {
+          this.checkSection();
+          return;
+        }
+        this.activeSection = section;
+        this.followSection();
+      }, 2800);
+    }
+
+    followSection() {
+      if (this.flight || this.motion.matches || document.hidden
+        || this.activeSection !== this.candidate) return;
+      if (!this.element.hidden && this.sections[this.perchIndex] === this.activeSection) return;
+      const destination = this.choosePerch();
+      if (destination === undefined) return;
+      clearTimeout(this.timer);
+      this.pending = null;
+      if (this.element.hidden) this.enter(destination);
+      else this.travel(destination);
+    }
+
+    choosePerch(visibleOnly = false) {
+      const options = [];
+      let nearest;
+      let nearestDistance = Infinity;
+      this.perches.forEach((perch, index) => {
+        if (this.sections[index] !== this.activeSection || (!this.element.hidden && index === this.perchIndex)) return;
+        const rect = perch.getBoundingClientRect();
+        const y = rect.top + rect.height * Number(perch.dataset.birdPerch.split(' ')[1]) / 100;
+        if (y >= 0 && y <= window.innerHeight) options.push(index);
+        const distance = Math.abs(y - window.innerHeight / 2);
+        if (distance < nearestDistance) {
+          nearest = index;
+          nearestDistance = distance;
+        }
+      });
+      if (options.length) return options[Math.floor(Math.random() * options.length)];
+      if (!visibleOnly) return nearest;
     }
 
     schedule(delay, action) {
@@ -110,31 +187,41 @@
 
     updateVisibility() {
       const paused = document.hidden;
-      this.element.toggleAttribute('data-paused', paused);
+      this.element.toggleAttribute('data-paused', paused || this.motion.matches);
       if (paused) {
+        this.resetSectionCheck();
         clearTimeout(this.timer);
         if (this.pending?.deadline !== undefined) {
           this.pending.delay = Math.max(0, this.pending.deadline - performance.now());
           delete this.pending.deadline;
         }
         this.flight?.pause();
-      } else {
+      } else if (!this.motion.matches) {
         this.flight?.play();
         this.resumeTimer();
+        this.queueSectionCheck();
       }
     }
 
+    resetSectionCheck() {
+      clearTimeout(this.dwellTimer);
+      cancelAnimationFrame(this.sectionFrame);
+      this.sectionFrame = null;
+      this.candidate = undefined;
+    }
+
     updateMotion() {
+      this.element.toggleAttribute('data-paused', this.motion.matches || document.hidden);
       if (this.motion.matches) {
+        this.resetSectionCheck();
         clearTimeout(this.timer);
         this.pending = null;
-        this.flight?.cancel();
-        this.flight = null;
-        this.settle();
-      } else if (this.element.hidden) {
-        this.schedule(randomBetween(500, 1000), () => this.enter());
-      } else {
-        this.lookAround(randomBetween(4000, 6000));
+        if (this.flight) this.flight.pause();
+        else this.settle();
+      } else if (!document.hidden) {
+        if (this.flight) this.flight.play();
+        else if (!this.element.hidden) this.lookAround();
+        this.queueSectionCheck();
       }
     }
 
@@ -164,6 +251,7 @@
       } else if (!this.element.hidden) {
         Object.assign(this.element.style, position(this.point(this.perchIndex)));
       }
+      this.queueSectionCheck();
     }
 
     settle() {
@@ -190,13 +278,14 @@
         this.perchIndex = destination;
         this.settle();
         flight.cancel();
-        this.lookAround(randomBetween(4000, 6000));
+        this.followSection();
+        if (!this.flight) this.lookAround();
       };
     }
 
-    enter() {
-      this.fly(0, () => {
-        const end = this.point(0);
+    enter(destination) {
+      this.fly(destination, () => {
+        const end = this.point(destination);
         const right = this.layer.clientWidth + this.size * this.entranceClearance + 2;
         return {
           facingRight: false,
@@ -210,26 +299,24 @@
       }, 1850);
     }
 
-    lookAround(remaining) {
-      const delay = randomBetween(2900, 6500);
-      const curiousTime = randomBetween(950, 1750);
-      if (remaining < delay + curiousTime + 250) {
-        this.schedule(remaining, () => this.travel());
-        return;
-      }
-
-      this.schedule(delay, () => {
+    lookAround() {
+      this.schedule(randomBetween(2900, 6500), () => {
         this.element.dataset.pose = 'curious';
-        this.schedule(curiousTime, () => {
+        this.schedule(randomBetween(950, 1750), () => {
           this.element.dataset.pose = 'idle';
-          this.lookAround(remaining - delay - curiousTime);
+          const destination = this.activeSection === this.candidate
+            && this.sections[this.perchIndex] === this.activeSection
+            && Math.random() < .4
+            ? this.choosePerch(true)
+            : undefined;
+          if (destination === undefined) this.lookAround();
+          else this.travel(destination);
         });
       });
     }
 
-    travel() {
+    travel(to) {
       const from = this.perchIndex;
-      const to = (from + 1) % this.perches.length;
       const start = this.point(from);
       const end = this.point(to);
       const distance = Math.hypot(end.x - start.x, end.y - start.y);

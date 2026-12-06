@@ -54,8 +54,11 @@
     { anchor: '.projects-sign', x: .12, edge: 'top', offset: -14, type: symbol, size: [17, 24], density: 'mobile', opacity: [.20, .32] },
     { anchor: '.about-feature', x: .58, edge: 'bottom', offset: 57, type: symbol, size: [19, 30], opacity: [.18, .32] },
     { anchor: '#about', x: .89, edge: 'top', offset: 45, type: symbol, size: [17, 26], density: 'mobile', opacity: [.20, .33] },
-    { anchor: '#contact', x: .94, edge: 'top', offset: 64, type: symbol, size: [15, 23], density: 'mobile', opacity: [.19, .32] },
-    { anchor: '.contact-feature', x: .18, edge: 'bottom', offset: 39, type: symbol, size: [16, 25], density: 'mobile', opacity: [.20, .35] },
+    { anchor: '#contact', x: .90, edge: 'top', offset: 52, type: symbol, size: [23, 31], opacity: [.36, .51] },
+    { anchor: '.contact-feature', x: .24, edge: 'bottom', offset: 43, type: symbol, size: [20, 27], opacity: [.34, .48] },
+    { anchor: '.contact-feature', x: .79, gutter: 'left', edge: 'bottom', offset: -105, type: symbol, size: [25, 34], density: 'tablet', opacity: [.39, .53] },
+    { anchor: '.contact-feature', x: .94, edge: 'bottom', offset: -85, type: symbol, size: [29, 38], density: 'tablet', opacity: [.36, .55] },
+    { anchor: '.contact-feature', x: .89, edge: 'bottom', offset: -42, type: symbol, size: [16, 23], density: 'mobile', opacity: [.39, .54] },
     { anchor: '.about-feature', x: .19, edge: 'bottom', offset: 79, type: stroke, size: [41, 74], density: 'desktop', chance: .8 }
   ];
 

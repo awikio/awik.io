@@ -34,7 +34,7 @@
 }
 
 .workspace-desk    { --x: 245;  --y: 290; --width: 705; --layer: 1; }
-.workspace-lamp    { --x: 257;  --y: 174; --width: 295; --layer: 2; --pivot: 48% 96%; }
+.workspace-lamp    { --x: 334;  --y: 189; --width: 295; --layer: 2; --pivot: 48% 96%; }
 .workspace-books   { --x: 718;  --y: 267; --width: 182; --layer: 3; --pivot: 50% 93%; }
 .workspace-laptop  { --x: 470;  --y: 241; --width: 272; --layer: 4; --pivot: 62% 82%; }
 .workspace-andreas { --x: -45;  --y: -72; --width: 490; --layer: 5; pointer-events: none; }
@@ -60,6 +60,34 @@
   touch-action: manipulation;
 }
 
+.lamp-switch::before {
+  content: "";
+  position: absolute;
+  left: 25%;
+  top: 89%;
+  width: 33%;
+  height: 11%;
+  background: radial-gradient(ellipse, var(--lamp-contact-shadow, #412b1e70) 12%, #5236223d 46%, transparent 73%);
+}
+
+.lamp-switch:focus-visible { --lamp-contact-shadow: #412b1e94; }
+
+@media (hover: hover) {
+  .lamp-switch:hover { --lamp-contact-shadow: #412b1e94; }
+}
+
+.lamp-cord {
+  position: absolute;
+  left: 48%;
+  top: 88.5%;
+  width: 9.5%;
+  height: 6.5%;
+  border: solid #4e3728;
+  border-width: 0 clamp(.65px, .1vw, 1.5px) clamp(.65px, .1vw, 1.5px) 0;
+  border-bottom-right-radius: 85% 95%;
+  pointer-events: none;
+}
+
 /* Follow the painted lamp so the empty PNG margins leave other objects clickable. */
 .lamp-switch::after {
   content: "";
@@ -71,10 +99,18 @@
 }
 
 .workspace-lamp,
+.workspace-laptop,
 .lamp-switch img,
 .lamp-shade {
   pointer-events: none;
 }
+
+.lamp-switch img {
+  /* The flat cable on the desktop replaces the hanging cable beside the lamp foot. */
+  clip-path: polygon(-10% -10%, 110% -10%, 110% 110%, 25% 110%, 25% 91%, 28% 87%, 31% 83%, 32% 80%, -10% 80%);
+}
+
+.lamp-art { display: block; }
 
 .workspace-lamp::before,
 .workspace-lamp::after,
@@ -751,13 +787,13 @@
 .about-yasmine         { --x: 571; --y: 8;   --width: 422; --layer: 1; }
 .about-island          { --x: 0;   --y: 265; --width: 611; --layer: 2; }
 .about-pot             { --x: 262; --y: 263; --width: 221; --layer: 4; }
-.about-board           { --x: 119; --y: 343; --width: 152; --layer: 5; --angle: -2deg; --pivot: center; }
-.about-spices          { --x: 44;  --y: 320; --width: 95;  --layer: 4; }
+.about-board           { --x: 126; --y: 331; --width: 206; --layer: 5; --angle: -2deg; --pivot: center; }
+.about-spices          { --x: 37;  --y: 299; --width: 124; --layer: 4; }
 .about-mortar          { --x: 447; --y: 320; --width: 91;  --layer: 3; }
 .about-cookware        { --x: 158; --y: 429; --width: 224; --layer: 3; }
 .about-shoes           { --x: 826; --y: 589; --width: 101; --layer: 3; --angle: -5deg; }
-.about-vape            { --x: 535; --y: 335; --width: 23;  --layer: 5; --angle: 2deg; }
-.about-books           { --x: 466; --y: 481; --width: 88;  --layer: 3; }
+.about-vape            { --x: 526; --y: 324; --width: 23;  --layer: 5; --angle: 2deg; }
+.about-books           { --x: 440; --y: 463; --width: 119; --layer: 3; }
 .about-candy-bag       { --x: 372; --y: 511; --width: 81;  --layer: 3; --angle: -5deg; }
 .about-candy-bottle    { --x: 447; --y: 535; --width: 10;  --layer: 4; --angle: 47deg; }
 .about-candy-raspberry { --x: 463; --y: 541; --width: 10;  --layer: 4; --angle: -17deg; }
@@ -977,6 +1013,36 @@
   font-size: 13px;
   text-align: center;
 }
+
+@property --object-glow-pulse {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+.object-glow:not(:disabled, [data-glow-paused], [data-lamp-switch][aria-pressed="false"]) > :is(img, .lamp-art):first-child {
+  filter:
+    drop-shadow(0 0 var(--object-glow-core, 1.5px)
+      rgb(255 190 44 / calc(.82 + var(--object-glow-highlight, 0))))
+    drop-shadow(0 0 var(--object-glow-radius, 4px)
+      rgb(248 168 24 / calc(.48 + .36 * var(--object-glow-pulse, 0) + var(--object-glow-highlight, 0))));
+}
+
+.object-glow:focus-visible { --object-glow-highlight: .14; }
+
+@media (hover: hover) {
+  .object-glow:hover { --object-glow-highlight: .14; }
+}
+
+@media (width <= 700px) {
+  .object-glow {
+    --object-glow-core: 1px;
+    --object-glow-radius: 2.5px;
+  }
+}
+
+/* Preserve the burst size inside the kitchen illustration's shared image rules. */
+.about-object .candy-poof { width: 240%; }
 
 @media (width <= 700px) {
   .contact-feature {

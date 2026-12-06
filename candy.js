@@ -1,5 +1,5 @@
 const buttons = new Map(
-  [...document.querySelectorAll('.workspace [data-candy]')].map(button => [button.dataset.candy, button])
+  [...document.querySelectorAll('[data-candy]')].map(button => [button.dataset.candy, button])
 );
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const poofImage = new Image(295, 220);
@@ -12,7 +12,7 @@ export function eatCandy(id) {
   if (!button || button.disabled) return false;
 
   if (button.matches(':focus-visible')) {
-    const pieces = [...buttons.values()];
+    const pieces = [...button.closest('section').querySelectorAll('[data-candy]')];
     const index = pieces.indexOf(button);
     const next = [...pieces.slice(index + 1), ...pieces.slice(0, index)].find(piece => !piece.disabled);
     next?.focus({ preventScroll: true });

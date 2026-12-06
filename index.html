@@ -40,6 +40,7 @@
   <script src="candy.js" type="module"></script>
   <script src="workspace-floor.js" type="module"></script>
   <script src="lamp.js" defer></script>
+  <script src="object-glow.js" defer></script>
   <script src="andreas-face.js" defer></script>
   <script src="paper-decoration.js" defer></script>
   <script src="illustrator-hand.js" defer></script>
@@ -86,15 +87,18 @@
             <img class="workspace-art" src="assets/illustrations/workspace/desk.webp" width="1774" height="887" alt="">
           </div>
           <div class="workspace-object workspace-lamp">
-            <button type="button" class="lamp-switch" data-lamp-switch data-label="deskLamp" aria-label="Skrivbordslampa" aria-pressed="true">
-              <img class="workspace-art" src="assets/illustrations/workspace/lamp.webp" width="1536" height="1024" alt="" draggable="false">
+            <span class="lamp-cord" aria-hidden="true"></span>
+            <button type="button" class="lamp-switch" data-bird-perch="56 4.5" data-lamp-switch data-label="deskLamp" aria-label="Skrivbordslampa" aria-pressed="true">
+              <picture class="lamp-art">
+                <img class="workspace-art" src="assets/illustrations/workspace/lamp.webp" width="1536" height="1024" alt="" draggable="false">
+              </picture>
               <span class="lamp-shade" aria-hidden="true"></span>
             </button>
           </div>
           <div class="workspace-object workspace-books" data-bird-perch="53 17">
             <img class="workspace-art" src="assets/illustrations/workspace/books.webp" width="1536" height="1024" alt="">
           </div>
-          <div class="workspace-object workspace-laptop">
+          <div class="workspace-object workspace-laptop" data-bird-perch="38 18.7">
             <img class="workspace-art" src="assets/illustrations/workspace/laptop.webp" width="1536" height="1024" alt="">
           </div>
           <div class="workspace-object workspace-candy-bag">
@@ -160,11 +164,11 @@
           <div class="project-copy">
             <h3>Jenny – Livet på riktigt</h3>
             <p data-i18n="jennyDescription">En webbplats för en personlig tränare som själv gjort en fantastisk resa och idag hjälper andra att förändra sina liv genom träning och hälsa.</p>
-            <a class="project-link" href="https://jennylivetpariktigt.se/" target="_blank" rel="noopener noreferrer"><span data-i18n="jennyLink">Till projektet</span><svg class="project-arrow" viewBox="0 0 24 16" aria-hidden="true"><path d="M2 12c5-3 10-5 18-6M14 2c2 1 4 2 7 3-2 2-4 4-5 6"/></svg></a>
+            <a class="project-link" href="https://jennylivetpariktigt.se/" target="_blank" rel="noopener noreferrer"><span data-i18n="jennyLink">Besök</span><svg class="project-arrow" viewBox="0 0 24 16" aria-hidden="true"><path d="M2 12c5-3 10-5 18-6M14 2c2 1 4 2 7 3-2 2-4 4-5 6"/></svg></a>
           </div>
         </article>
 
-        <figure class="projects-sign" data-future-bird-perch="51 16">
+        <figure class="projects-sign" data-bird-perch="66 16">
           <img src="assets/projects/more-coming-sign.webp" width="1774" height="887" loading="lazy" decoding="async" alt="">
           <figcaption data-i18n="moreProjects">Mer är på gång.</figcaption>
         </figure>
@@ -205,7 +209,7 @@
             <div class="about-object about-yasmine">
               <img src="assets/characters/yasmine-planting.webp" width="1024" height="1536" loading="lazy" decoding="async" alt="">
             </div>
-            <div class="about-object about-island" data-future-bird-perch="47 18">
+            <div class="about-object about-island" data-bird-perch="32 14.5">
               <img src="assets/illustrations/about/kitchen-island.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="">
             </div>
             <div class="about-object about-pot">
@@ -232,17 +236,21 @@
               </button>
               <span class="vape-puff" aria-hidden="true"></span>
             </div>
-            <div class="about-object about-books">
+            <div class="about-object about-books" data-bird-perch="53 17">
               <img src="assets/illustrations/workspace/books.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="">
             </div>
             <div class="about-object about-candy-bag">
               <img src="assets/illustrations/candy/bag.webp" width="845" height="422" loading="lazy" decoding="async" alt="">
             </div>
             <div class="about-object about-candy-bottle">
-              <img src="assets/illustrations/candy/sour-bottle.webp" width="205" height="254" loading="lazy" decoding="async" alt="">
+              <button type="button" class="candy-button" data-candy="kitchen-sour-bottle" data-label="candySour" aria-label="Sur flaska">
+                <img src="assets/illustrations/candy/sour-bottle.webp" width="205" height="254" loading="lazy" decoding="async" alt="" draggable="false">
+              </button>
             </div>
             <div class="about-object about-candy-raspberry">
-              <img src="assets/illustrations/candy/raspberry.webp" width="205" height="197" loading="lazy" decoding="async" alt="">
+              <button type="button" class="candy-button" data-candy="kitchen-raspberry" data-label="candyRaspberry" aria-label="Hallongodis">
+                <img src="assets/illustrations/candy/raspberry.webp" width="205" height="197" loading="lazy" decoding="async" alt="" draggable="false">
+              </button>
             </div>
           </div>
         </div>
@@ -250,7 +258,7 @@
       <section id="contact" class="contact" aria-labelledby="contact-title" tabindex="-1">
         <h2 id="contact-title" class="projects-title"><span data-i18n="contact">Kontakt</span><span aria-hidden="true">.</span></h2>
         <div class="contact-feature">
-          <a class="contact-telephone" href="mailto:hej@awik.io" data-label="contactTelephone" aria-label="Skicka e-post till hej@awik.io">
+          <a class="contact-telephone" data-bird-perch="54 5.6" href="mailto:hej@awik.io" data-label="contactTelephone" aria-label="Skicka e-post till hej@awik.io">
             <img src="assets/illustrations/contact/telephone.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="">
           </a>
           <div class="contact-copy">
