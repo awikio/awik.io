@@ -455,83 +455,9 @@
   scroll-margin-block-start: 12px;
 }
 
-.eraser-note {
-  display: grid;
-  grid-template-columns: 90px 1fr;
-  align-items: center;
-  gap: 14px;
-  width: min(262px, 100%);
-  margin: 32px auto 0;
-  color: #665a52;
-  transform: rotate(-4deg);
-}
-
-.eraser-note-mark {
-  position: relative;
-  height: 66px;
-  cursor: pointer;
-  text-decoration: none;
-}
-
-.eraser-note-mark img,
-.eraser-note-crumbs {
-  position: absolute;
-  height: auto;
-}
-
-.eraser-note-smudge {
-  inset: 3px auto auto 0;
-  width: 85px;
-  opacity: .63;
-  transform: rotate(12deg);
-}
-
-.eraser-note-swipe {
-  inset: 1px auto auto 16px;
-  width: 72px;
-  opacity: .8;
-  transform: rotate(-18deg);
-}
-
-.eraser-note-crumbs {
-  inset: auto auto -5px 0;
-  width: 90px;
-  fill: currentColor;
-  opacity: .53;
-}
-
-.eraser-note-copy {
-  position: relative;
-}
-
-.eraser-note-copy p {
-  margin: 0;
-  font: 17px / 1.18 'Patrick Hand', cursive;
-}
-
-.eraser-note-arrow {
-  position: absolute;
-  width: 27px;
-  left: -26px;
-  top: 6px;
-  fill: none;
-  stroke: currentColor;
-  opacity: .8;
-  stroke-width: 1.45;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
 @media (width >= 1240px) {
   .projects {
     position: relative;
-  }
-
-  .eraser-note {
-    position: absolute;
-    inset-inline-end: 2%;
-    bottom: calc(clamp(90px, 11vw, 165px) + 52px);
-    margin: 0;
   }
 }
 

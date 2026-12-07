@@ -18,7 +18,7 @@
     'graphite-smudges': [
       'hand-transfer', 'erased-pencil-strokes', 'fingerprint-fragments',
       'erased-crossing-arcs', 'graphite-dust', 'eraser-passes', 'sideways-fingerprint',
-      'diagonal-transfer', 'erased-guidelines', 'smudge-with-eraser-swipe'
+      'diagonal-transfer', 'erased-guidelines'
     ]
   };
   const [stroke, symbol, smudge] = Object.keys(illustrations);
